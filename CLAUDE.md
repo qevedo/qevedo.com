@@ -1,7 +1,6 @@
 # qevedo.com
 
-The static website for Qevedo, served by GitHub Pages from `master`. It has
-these pages:
+The static website for Qevedo, built from `master`. It has these pages:
 
 - the home page (`index.html`): package cards and highlights;
 - `benchmarks/`: results against Qiskit, pytket, Stim, Aer and others;
@@ -12,6 +11,22 @@ these pages:
 
 The software is in qevedo/qcc (the compiler, PyPI `qevedo-compiler`) and
 qevedo/qevedo-simulator (the Qevedo simulator, PyPI `qevedo-simulator`).
+
+## Deployment
+
+This repository does not deploy itself: GitHub Pages is off here, and there
+is no workflow. A deployer in another repository of the owner's watches
+`master`; when a new commit appears it deploys the site by itself (within
+a few minutes on 2026-12-22) and is meant to record a deployment in this
+repository. Nothing here starts, speeds up or retries a deploy.
+
+To check a deploy, look at the live page: fetch it and look for the text you
+added (`curl -s https://qevedo.com/methods/ | grep ...`), or read the
+`last-modified` header. Do not rely on `gh api repos/qevedo/qevedo.com/pages`
+(404) or on the Actions tab (its last "pages build and deployment" run is
+from 2026-12-12). If the live page has not changed 15 minutes after a
+push, record that in the improvement log and leave it to the owner: the
+deployer is not reachable from here.
 
 ## Conventions
 
